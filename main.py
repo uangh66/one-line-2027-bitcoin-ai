@@ -20,7 +20,14 @@ def deliver(text):
     print(text)
 
 
-if __name__ == "__main__":
-    if not 1 <= len(LINE) <= LIMIT:
+def validate(text):
+    """The gate wants one line of 1-200 characters, not only whitespace."""
+    if "\n" in text or not text.strip():
+        raise SystemExit("prediction must be one non-empty line")
+    if not 1 <= len(text) <= LIMIT:
         raise SystemExit("prediction line out of range")
-    deliver(LINE)
+    return text
+
+
+if __name__ == "__main__":
+    deliver(validate(LINE))
